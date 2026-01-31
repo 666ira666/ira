@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="IRA — Live music and real-time chat">
+  <title>IRA</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#000000">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- LOGO -->
+  <div class="logo" aria-hidden="true">
+    <img src="logo.png" alt="IRA Logo" />
+  </div>
+
+  <!-- BACKGROUND VIDEO -->
+  <video
+    id="bgVideo"
+    autoplay
+    muted
+    loop
+    playsinline
+    aria-hidden="true"
+  >
+    <source src="background.mp4" type="video/mp4" />
+  </video>
+
+  <!-- USERNAME / LOGIN OVERLAY -->
+  <div id="usernameOverlay">
+    <div class="username-card">
+      <h1 class="login-title">Sign in to chat</h1>
+
+ <input
+  id="usernameInput"
+  placeholder="Enter username"
+  autocomplete="new-password"
+  autocorrect="off"
+  autocapitalize="off"
+  spellcheck="false"
+  inputmode="text"
+  enterkeyhint="done"
+  maxlength="20"
+  pattern="[a-zA-Z0-9_]+"
+/>
+
+
+      <button id="enterBtn" class="btn guest">
+        Continue as Guest
+      </button>
+
+      <div class="divider">or</div>
+
+      <button id="googleBtn" class="btn google">
+        <img
+          src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+          alt=""
+        />
+        Sign in with Google
+      </button>
+
+      <div class="hint">
+        Premium benefits for Google members
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT WRAPPER -->
+<div id="chatWrapper">
+
+  <div id="onlineUsers">
+    <span class="online-dot"></span>
+    <span class="online-text">0 online</span>
+  </div>
+
+  <!-- NOW PLAYING -->
+  <div id="nowPlaying">
+    <div id="trackName">Loading track…</div>
+    <div class="track-bar">
+      <div class="track-progress"></div>
+    </div>
+  </div>
+
+  <div id="chatBox"></div>
+  <div id="typingIndicator"></div>
+
+  <div class="chatInput">
+    <input id="messageInput" placeholder="Message...">
+    <button id="sendBtn">➤</button>
+  </div>
+<div id="onlineUsersPopup" class="online-popup hidden">
+    <div id="onlineUsersList"></div>
+  </div>
+  
+</div>
+
+  <!-- GLOBAL UI (OUTSIDE CHAT) -->
+  <button id="focusBtn" aria-label="Focus mode">🌙</button>
+  <button id="restoreChatBtn" aria-label="Restore chat">👁</button>
+
+  <!-- SIGN OUT -->
+  <button id="signOutBtn" title="Sign out">⎋</button>
+
+  <!-- AUDIO PLAYER -->
+  <audio id="musicPlayer" preload="auto"></audio>
+
+  <!-- FIREBASE -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+  <!-- APP SCRIPT -->
+  <script src="script.js"></script>
+
+<div id="cursorGlow"></div>
+
+</body>
+</html>
